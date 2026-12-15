@@ -151,18 +151,21 @@ export type {
 export { ExternalLink } from '@components/atoms/external-link';
 export type { ExternalLinkProps } from '@components/atoms/external-link';
 
-export { FooterLink, FooterSection } from '@components/atoms/footer';
+export {
+  FooterLink,
+  FooterSection,
+  FooterSocialLinks,
+} from '@components/atoms/footer';
 export type {
   FooterAsLinkProps,
   FooterLinkProps,
   FooterSectionProps,
+  FooterSocialLinkProps,
+  FooterSocialLinksProps,
 } from '@components/atoms/footer';
 export { Footer } from '@components/molecules/footer';
 export { defaultFooterSocialLinks } from '@components/molecules/footer/defaultFooterSocialLinks';
-export type {
-  FooterProps,
-  FooterSocialLinkProps,
-} from '@components/molecules/footer';
+export type { FooterProps } from '@components/molecules/footer';
 
 export {
   HoverCardRoot,

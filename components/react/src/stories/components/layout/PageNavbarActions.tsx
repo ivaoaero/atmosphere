@@ -1,6 +1,5 @@
 import { LogOut, ShieldCheck, User } from 'lucide-react';
 
-import { Button } from '@components/atoms/button';
 import {
   DropdownMenuItem,
   DropdownMenuSeparator,
@@ -42,15 +41,6 @@ export const PageNavbarActions = ({
           Log out
         </DropdownMenuItem>
       </UserMenu>
-    </TooltipProvider>
-  </ThemeProvider>
-);
-
-export const PageNavbarGuestActions = () => (
-  <ThemeProvider>
-    <TooltipProvider>
-      <DarkModeToggle buttonVariant="ghost" side="bottom" />
-      <Button variant="primary">Log in</Button>
     </TooltipProvider>
   </ThemeProvider>
 );

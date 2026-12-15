@@ -3,7 +3,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PageNavbar } from '@components/molecules/page-navbar';
 
 import { navbarSections } from './layoutStoryData';
-import { PageNavbarActions, PageNavbarGuestActions } from './PageNavbarActions';
+import { PageNavbarActions } from './PageNavbarActions';
+import { PageNavbarGuestActions } from './PageNavbarGuestActions';
 
 const meta = {
   title: 'Layout/PageNavbar',

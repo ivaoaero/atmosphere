@@ -1,7 +1,5 @@
 import { AnchorHTMLAttributes, ComponentType } from 'react';
 
-import { footerLinkStyle } from '@components/atoms/footer/footerLinkStyle';
-
 type AnchorProps = AnchorHTMLAttributes<HTMLAnchorElement>;
 
 export type FooterAsLinkProps = AnchorProps &
@@ -28,7 +26,7 @@ export const FooterLink: ComponentType<FooterLinkProps> = ({
       href={href}
       aria-label={label}
       title={label}
-      className={footerLinkStyle}
+      className="text-fuselage-500 hover:text-fuselage-800 dark:hover:text-fuselage-250 text-xs transition-colors"
     >
       {title}
     </LinkComponent>

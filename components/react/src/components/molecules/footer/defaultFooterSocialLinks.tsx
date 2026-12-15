@@ -1,5 +1,3 @@
-import { ReactNode } from 'react';
-
 import {
   SiDiscord,
   SiInstagram,
@@ -7,11 +5,7 @@ import {
   SiYoutube,
 } from '@icons-pack/react-simple-icons';
 
-export interface FooterSocialLinkProps {
-  href: string;
-  title: string;
-  icon: ReactNode;
-}
+import { FooterSocialLinkProps } from '@components/atoms/footer';
 
 export const defaultFooterSocialLinks: FooterSocialLinkProps[] = [
   {

@@ -1,24 +1,20 @@
 import { ComponentPropsWithoutRef, ComponentType, ReactNode } from 'react';
 
-import { ExternalLink } from '@components/atoms/external-link';
 import {
   FooterAsLinkProps,
   FooterLink,
   FooterLinkProps,
   FooterSection,
   FooterSectionProps,
+  FooterSocialLinkProps,
+  FooterSocialLinks,
 } from '@components/atoms/footer';
 import { IVAOLogo } from '@components/atoms/ivao-logo';
 import { PageContainer } from '@components/atoms/page';
 
 import { cn } from '@utils/styles';
 
-import {
-  defaultFooterSocialLinks,
-  FooterSocialLinkProps,
-} from './defaultFooterSocialLinks';
-
-export type { FooterSocialLinkProps };
+import { defaultFooterSocialLinks } from './defaultFooterSocialLinks';
 
 export interface FooterProps extends Omit<
   ComponentPropsWithoutRef<'footer'>,
@@ -88,20 +84,7 @@ export const Footer: ComponentType<FooterProps> = ({
             )}
 
             {socialLinks.length > 0 && (
-              <ul className="flex items-center gap-4 py-2">
-                {socialLinks.map(({ href, title: socialTitle, icon }) => (
-                  <li key={href} className="flex">
-                    <ExternalLink
-                      href={href}
-                      title={socialTitle}
-                      aria-label={socialTitle}
-                      className="text-fuselage-500 hover:text-fuselage-800 dark:text-fuselage-250 flex size-4 items-center justify-center transition-colors dark:hover:text-white"
-                    >
-                      {icon}
-                    </ExternalLink>
-                  </li>
-                ))}
-              </ul>
+              <FooterSocialLinks links={socialLinks} />
             )}
           </div>
 
