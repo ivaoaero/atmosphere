@@ -18,6 +18,11 @@ const inlineNavClassName: Record<PageNavbarBreakpoint, string> = {
   lg: 'hidden lg:flex',
   xl: 'hidden xl:flex',
 };
+const minWidthQuery: Record<PageNavbarBreakpoint, string> = {
+  md: '(min-width: 48rem)',
+  lg: '(min-width: 64rem)',
+  xl: '(min-width: 80rem)',
+};
 const mobileMenuClassName: Record<PageNavbarBreakpoint, string> = {
   md: 'md:hidden',
   lg: 'lg:hidden',
@@ -62,9 +67,9 @@ export const PageNavbar: ComponentType<PageNavbarProps> = ({
       <div className="dark:bg-fuselage-900/40 flex items-center gap-4 rounded-md bg-white/80 p-3 backdrop-blur sm:p-4 lg:gap-10 lg:px-10">
         <LinkComponent
           href={logoHref}
-          aria-label={appNameText ? `IVAO ${appNameText}` : 'IVAO'}
           className="flex min-w-0 items-center gap-3"
         >
+          <span className="sr-only">IVAO</span>
           <span className="block shrink-0 sm:hidden">
             <IVAOLogo onlyIcon />
           </span>
@@ -77,7 +82,7 @@ export const PageNavbar: ComponentType<PageNavbarProps> = ({
                 aria-hidden="true"
                 className="bg-fuselage-300 dark:bg-fuselage-500 h-6 w-px shrink-0"
               />
-              <span className="text-atmos-700 truncate text-xl font-bold dark:text-white">
+              <span className="text-atmos-700 min-w-16 truncate text-xl font-bold dark:text-white">
                 {appName}
               </span>
             </>
@@ -89,7 +94,7 @@ export const PageNavbar: ComponentType<PageNavbarProps> = ({
             className={cn('bg-transparent', inlineNavClassName[collapseBelow])}
             sections={sections}
             asLink={asLink}
-            darkMode={darkMode}
+            darkMode={darkMode ? true : undefined}
           />
         )}
 
@@ -100,6 +105,8 @@ export const PageNavbar: ComponentType<PageNavbarProps> = ({
               title={appNameText ?? 'Menu'}
               sections={sections}
               linkComponent={LinkComponent}
+              closeAt={minWidthQuery[collapseBelow]}
+              darkMode={darkMode}
               className={mobileMenuClassName[collapseBelow]}
             />
           )}

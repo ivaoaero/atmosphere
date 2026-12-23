@@ -78,7 +78,7 @@ export const Footer: ComponentType<FooterProps> = ({
             </div>
 
             {description && (
-              <div className="text-fuselage-600 dark:text-fuselage-500 text-xs leading-4">
+              <div className="text-fuselage-600 dark:text-fuselage-400 text-xs leading-4">
                 {description}
               </div>
             )}
@@ -102,7 +102,7 @@ export const Footer: ComponentType<FooterProps> = ({
         </div>
 
         <div className="border-fuselage-150 dark:border-fuselage-900 flex flex-col-reverse items-center justify-between gap-4 border-t py-8 sm:flex-row">
-          <p className="text-fuselage-450 text-center text-xs leading-4 sm:text-left">
+          <p className="text-fuselage-600 dark:text-fuselage-400 text-center text-xs leading-4 sm:text-left">
             {copyright ??
               `${new Date().getFullYear()} © IVAO - International Virtual Aviation Organisation. All Rights Reserved.`}
           </p>

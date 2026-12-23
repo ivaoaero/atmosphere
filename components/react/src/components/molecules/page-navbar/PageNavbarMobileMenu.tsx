@@ -1,4 +1,4 @@
-import { ComponentType } from 'react';
+import { ComponentType, useEffect, useState } from 'react';
 
 import { ChevronDown, Menu } from 'lucide-react';
 
@@ -23,6 +23,8 @@ interface PageNavbarMobileMenuProps {
   title: string;
   sections: NavigationMenuSectionProps[];
   linkComponent: ComponentType<NavigationMenuAsLinkProps>;
+  closeAt: string;
+  darkMode?: boolean;
   className?: string;
 }
 
@@ -36,79 +38,99 @@ export const PageNavbarMobileMenu = ({
   title,
   sections,
   linkComponent,
+  closeAt,
+  darkMode,
   className,
-}: PageNavbarMobileMenuProps) => (
-  <SheetRoot>
-    <div className={cn('shrink-0', className)}>
-      <SheetTrigger asChild>
-        <IconButton buttonVariant="ghost" aria-label="Open navigation menu">
-          <Menu size={20} />
-        </IconButton>
-      </SheetTrigger>
-    </div>
+}: PageNavbarMobileMenuProps) => {
+  const [open, setOpen] = useState(false);
 
-    <SheetContent
-      side="right"
-      title={title}
-      className="w-80 max-w-[85vw] overflow-x-hidden [&_h2]:truncate [&_h2]:pr-8 [&_h2]:text-left"
-    >
-      <nav aria-label="Main" className="min-w-0">
-        <ul className="flex flex-col gap-1">
-          {sections.map((section) => {
-            const SectionLink = section.asLink ?? linkComponent;
+  useEffect(() => {
+    if (!open) return;
+    const query = window.matchMedia(closeAt);
+    if (query.matches) setOpen(false);
+    const handleChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    query.addEventListener('change', handleChange);
+    return () => query.removeEventListener('change', handleChange);
+  }, [open, closeAt]);
 
-            if (!('links' in section)) {
+  return (
+    <SheetRoot open={open} onOpenChange={setOpen}>
+      <div className={cn('shrink-0', className)}>
+        <SheetTrigger asChild>
+          <IconButton buttonVariant="ghost" aria-label="Open navigation menu">
+            <Menu size={20} />
+          </IconButton>
+        </SheetTrigger>
+      </div>
+
+      <SheetContent
+        side="right"
+        title={title}
+        className={cn(
+          'text-foreground w-80 max-w-[85vw] overflow-x-hidden [&_h2]:truncate [&_h2]:pr-8 [&_h2]:text-left',
+          darkMode && 'dark',
+        )}
+      >
+        <nav aria-label="Main" className="min-w-0">
+          <ul className="flex flex-col gap-1">
+            {sections.map((section) => {
+              const SectionLink = section.asLink ?? linkComponent;
+
+              if (!('links' in section)) {
+                return (
+                  <li key={section.title}>
+                    <SheetClose asChild>
+                      <SectionLink href={section.href} className={rowClassName}>
+                        {section.title}
+                      </SectionLink>
+                    </SheetClose>
+                  </li>
+                );
+              }
+
               return (
                 <li key={section.title}>
-                  <SheetClose asChild>
-                    <SectionLink href={section.href} className={rowClassName}>
+                  <CollapsibleRoot>
+                    <CollapsibleTrigger className={cn(rowClassName, 'group')}>
                       {section.title}
-                    </SectionLink>
-                  </SheetClose>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="text-fuselage-500 dark:text-fuselage-300 size-4 shrink-0 transition-transform duration-200 ease-out group-data-[state=open]:rotate-180"
+                      />
+                    </CollapsibleTrigger>
+                    <CollapsibleContent>
+                      <ul className="border-fuselage-200 dark:border-fuselage-700 mt-1 ml-3 flex flex-col gap-1 border-l pl-2">
+                        {section.links.map((link) => {
+                          const LinkComponent = link.asLink ?? SectionLink;
+                          return (
+                            <li key={link.title}>
+                              <SheetClose asChild>
+                                <LinkComponent
+                                  href={link.href}
+                                  className={childClassName}
+                                >
+                                  <span className="text-fuselage-800 dark:text-fuselage-50 text-sm font-medium">
+                                    {link.title}
+                                  </span>
+                                  <span className="text-fuselage-500 dark:text-fuselage-300 text-xs leading-snug">
+                                    {link.description}
+                                  </span>
+                                </LinkComponent>
+                              </SheetClose>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </CollapsibleContent>
+                  </CollapsibleRoot>
                 </li>
               );
-            }
-
-            return (
-              <li key={section.title}>
-                <CollapsibleRoot>
-                  <CollapsibleTrigger className={cn(rowClassName, 'group')}>
-                    {section.title}
-                    <ChevronDown
-                      aria-hidden="true"
-                      className="text-fuselage-500 dark:text-fuselage-300 size-4 shrink-0 transition-transform duration-200 ease-out group-data-[state=open]:rotate-180"
-                    />
-                  </CollapsibleTrigger>
-                  <CollapsibleContent>
-                    <ul className="border-fuselage-200 dark:border-fuselage-700 mt-1 ml-3 flex flex-col gap-1 border-l pl-2">
-                      {section.links.map((link) => {
-                        const LinkComponent = link.asLink ?? SectionLink;
-                        return (
-                          <li key={link.title}>
-                            <SheetClose asChild>
-                              <LinkComponent
-                                href={link.href}
-                                className={childClassName}
-                              >
-                                <span className="text-fuselage-800 dark:text-fuselage-50 text-sm font-medium">
-                                  {link.title}
-                                </span>
-                                <span className="text-fuselage-500 dark:text-fuselage-300 text-xs leading-snug">
-                                  {link.description}
-                                </span>
-                              </LinkComponent>
-                            </SheetClose>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </CollapsibleContent>
-                </CollapsibleRoot>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </SheetContent>
-  </SheetRoot>
-);
+            })}
+          </ul>
+        </nav>
+      </SheetContent>
+    </SheetRoot>
+  );
+};
