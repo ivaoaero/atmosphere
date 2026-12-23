@@ -1,5 +1,18 @@
 # @ivao/atmosphere-react
 
+## 3.0.0-next.6
+### Minor Changes
+
+- b5eea20: Add `ExternalLink`, an anchor that opens in a new tab with safe `rel` defaults. Pass it as `asLink` to open a link externally.
+- b5eea20: Add `Footer`, with `FooterSection`, `FooterLink` and `FooterSocialLinks`. Social links default to the IVAO networks using Simple Icons.
+- b5eea20: Add `Page`, the main content wrapper with the common page spacing, and `PageContainer` for full-bleed sections that must align with it. `PageContainer` supports `asChild`, and `Page` accepts `navbarOffset` to leave room for a fixed `PageNavbar`.
+- b5eea20: Add `PageNavbar`, a floating, responsive navbar for public and marketing pages with an optional `appName`. Below the `collapseBelow` breakpoint its sections move into a side menu. The existing `Navbar` remains the application header.
+- b5eea20: Add `UserMenu`, an account trigger showing the avatar, name and VID, with a dropdown for account actions.
+
+### Patch Changes
+
+- b5eea20: `DarkModeToggle` no longer requires `children` in its props type.
+
 ## 3.0.0-next.5
 ### Minor Changes
 
