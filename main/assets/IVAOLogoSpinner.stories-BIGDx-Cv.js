@@ -1,0 +1,5 @@
+import{i as e}from"./preload-helper-BdFrVu1K.js";import{n as t,t as n}from"./ivao-logo-spinner-B6rrnKyS.js";var r,i,a,o;e((()=>{t(),r={title:`Brand/Logo Spinner`,component:n,tags:[`autodocs`],args:{color:`atmos`,size:`lg`,label:`Loading`},argTypes:{color:{description:`Colour of the spinner.`,control:`inline-radio`,options:[`white`,`atmos`],table:{defaultValue:{summary:`atmos`}}},size:{description:`Size of the spinner.`,control:`inline-radio`,options:[`sm`,`md`,`lg`],table:{defaultValue:{summary:`md`}}},label:{description:`Accessible label announced by screen readers.`,control:`text`,table:{defaultValue:{summary:`Loading`}}}}},i={},a={args:{color:`white`}},i.parameters={...i.parameters,docs:{...i.parameters?.docs,source:{originalSource:`{} satisfies Story`,...i.parameters?.docs?.source}}},a.parameters={...a.parameters,docs:{...a.parameters?.docs,source:{originalSource:`{
+  args: {
+    color: 'white'
+  }
+} satisfies Story`,...a.parameters?.docs?.source}}},o=[`Primary`,`White`]}))();export{i as Primary,a as White,o as __namedExportsOrder,r as default};
