@@ -1,5 +1,15 @@
 # @ivao/atmosphere-react
 
+## 3.0.0-next.7
+### Minor Changes
+
+- 8822658: ivao-logo-spinner: add `IVAOLogoSpinner`, an IVAO logo with a pulsing halo to use as a loading spinner
+
+### Patch Changes
+
+- 4423679: toast: make the close button inherit the variant's text colour so it stays visible on every variant
+- 0e6b5f9: logo: move the shared emblem paths into a single internal component
+
 ## 3.0.0-next.6
 ### Minor Changes
 
