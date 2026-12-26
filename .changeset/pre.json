@@ -6,19 +6,27 @@
     "@ivao/atmosphere-react": "0.0.0"
   },
   "changesets": [
+    "dark-input-border",
+    "dark-mode-toggle-children",
     "empty-pens-leave",
+    "external-link",
     "fast-doors-raise",
+    "footer",
     "hot-emus-laugh",
     "loud-bats-jump",
     "lucky-lines-hug",
     "mighty-candies-yell",
     "orange-spoons-share",
+    "page-layout",
+    "page-navbar",
     "quick-glasses-shout",
     "red-aliens-bathe",
+    "sidebar-collapsed-groups",
     "some-candles-dress",
     "sweet-suns-guess",
     "tasty-days-push",
     "thick-jobs-talk",
+    "user-menu",
     "whole-trees-hope",
     "witty-wings-bake"
   ]
