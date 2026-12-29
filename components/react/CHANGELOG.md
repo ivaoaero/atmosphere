@@ -1,5 +1,24 @@
 # @ivao/atmosphere-react
 
+## 3.2.0
+### Minor Changes
+
+- 8822658: ivao-logo-spinner: add `IVAOLogoSpinner`, an IVAO logo with a pulsing halo to use as a loading spinner
+- b5eea20: Add `ExternalLink`, an anchor that opens in a new tab with safe `rel` defaults. Pass it as `asLink` to open a link externally.
+- b5eea20: Add `Footer`, with `FooterSection`, `FooterLink` and `FooterSocialLinks`. Social links default to the IVAO networks using Simple Icons.
+- b5eea20: Add `Page`, the main content wrapper with the common page spacing, and `PageContainer` for full-bleed sections that must align with it. `PageContainer` supports `asChild`, and `Page` accepts `navbarOffset` to leave room for a fixed `PageNavbar`.
+- b5eea20: Add `PageNavbar`, a floating, responsive navbar for public and marketing pages with an optional `appName`. Below the `collapseBelow` breakpoint its sections move into a side menu. The existing `Navbar` remains the application header.
+- 8433665: toast: add 3 new color variants
+- 77f333a: Sidebar groups can now be expanded whilst the sidebar is collapsed, showing their child items as icons beneath the group without opening the sidebar.
+- b5eea20: Add `UserMenu`, an account trigger showing the avatar, name and VID, with a dropdown for account actions.
+
+### Patch Changes
+
+- 4423679: toast: make the close button inherit the variant's text colour so it stays visible on every variant
+- 0e6b5f9: logo: move the shared emblem paths into a single internal component
+- 52575c1: Fix dark mode's `--input` colour, which matched the background: inputs, textareas and selects had no visible border, and an unchecked switch had no visible track. It now matches `--border`, as in light mode.
+- b5eea20: `DarkModeToggle` no longer requires `children` in its props type.
+
 ## 3.1.0
 ### Minor Changes
 
